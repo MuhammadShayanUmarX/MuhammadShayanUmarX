@@ -39,6 +39,7 @@
 <img src="assets/chrono.svg" width="100%" alt="Experience and honours"/>
 
 <img src="assets/t6.svg" width="100%" alt="06 Telemetry"/>
+<img src="assets/live.svg" width="100%" alt="Live telemetry: GitHub activity and latest Medium articles, synced daily"/>
 <img src="assets/figures.svg" width="100%" alt="10+ products · 98% accuracy · 2 hackathon podiums · 3+ years"/>
 
 <p align="center">

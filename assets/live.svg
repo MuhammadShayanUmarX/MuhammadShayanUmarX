@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470">
+  <defs>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="#d9bd84"/><stop offset="1" stop-color="#c7a564"/></linearGradient>
+    <style>.fut{font-family:'Orbitron','Rajdhani','Eurostile','Segoe UI',sans-serif;font-weight:600} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace} .serif{font-family:'Cormorant Garamond','Playfair Display',Didot,Georgia,serif}
+      .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#d9bd84} .dim{fill:#7f938a}</style>
+  </defs>
+  <rect width="1200" height="470" fill="#030907"/>
+<rect x="10" y="10" width="1180" height="450" fill="#061410" fill-opacity=".55" stroke="#3ee0a5" stroke-opacity=".18"/>
+<path d="M10 28 V10 H28" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M1190 28 V10 H1172" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M10 442 V460 H28" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M1190 442 V460 H1172" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<circle cx="34" cy="36" r="4" fill="#3ee0a5"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="34" cy="36" r="4" fill="none" stroke="#3ee0a5"><animate attributeName="r" values="4;14" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.6s" repeatCount="indefinite"/></circle>
+<text class="lbl" x="50" y="40">LIVE TELEMETRY  ·  AUTO-SYNCED DAILY</text>
+<text class="lbl dim" x="1170" y="40" text-anchor="end">LAST SYNC 20 DEC 2026 · 16:50 UTC</text>
+<line x1="26" y1="56" x2="1174" y2="56" stroke="#3ee0a5" stroke-opacity=".15"/>
+<text class="fut" x="60" y="132" font-size="46" fill="url(#em)">50<animate attributeName="opacity" values="0;1" dur="1s" begin="0.0s" fill="freeze"/></text>
+<text class="lbl dim" x="62" y="158" style="font-size:9.5px;letter-spacing:2px">PUBLIC REPOS</text>
+<text class="fut" x="210" y="132" font-size="46" fill="url(#em)">3<animate attributeName="opacity" values="0;1" dur="1s" begin="0.2s" fill="freeze"/></text>
+<text class="lbl dim" x="212" y="158" style="font-size:9.5px;letter-spacing:2px">ACTIVE · 90 DAYS</text>
+<text class="fut" x="360" y="132" font-size="46" fill="url(#em)">6<animate attributeName="opacity" values="0;1" dur="1s" begin="0.4s" fill="freeze"/></text>
+<text class="lbl dim" x="362" y="158" style="font-size:9.5px;letter-spacing:2px">LANGUAGES</text>
+<text class="fut" x="510" y="132" font-size="46" fill="url(#em)">10+<animate attributeName="opacity" values="0;1" dur="1s" begin="0.6000000000000001s" fill="freeze"/></text>
+<text class="lbl dim" x="512" y="158" style="font-size:9.5px;letter-spacing:2px">ARTICLES</text>
+<text class="lbl" x="60" y="214">LANGUAGE SPECTRUM</text>
+<rect x="60.0" y="230" width="0" height="10" fill="#3ee0a5"><animate attributeName="width" values="0;195.6" dur="1.4s" begin="0.30s" fill="freeze"/></rect>
+<rect x="257.6" y="230" width="0" height="10" fill="#d9bd84"><animate attributeName="width" values="0;195.6" dur="1.4s" begin="0.45s" fill="freeze"/></rect>
+<rect x="455.3" y="230" width="0" height="10" fill="#7dd3c0"><animate attributeName="width" values="0;63.9" dur="1.4s" begin="0.60s" fill="freeze"/></rect>
+<rect x="521.2" y="230" width="0" height="10" fill="#c7a564"><animate attributeName="width" values="0;47.4" dur="1.4s" begin="0.75s" fill="freeze"/></rect>
+<rect x="570.6" y="230" width="0" height="10" fill="#2f9e78"><animate attributeName="width" values="0;30.9" dur="1.4s" begin="0.90s" fill="freeze"/></rect>
+<rect x="603.5" y="230" width="0" height="10" fill="#efe9dc"><animate attributeName="width" values="0;14.5" dur="1.4s" begin="1.05s" fill="freeze"/></rect>
+<rect x="60" y="265" width="9" height="9" fill="#3ee0a5"/><text class="mono" x="78" y="274" font-size="12.5" fill="#efe9dc">Python <tspan fill="#7f938a">35%</tspan></text>
+<rect x="250" y="265" width="9" height="9" fill="#d9bd84"/><text class="mono" x="268" y="274" font-size="12.5" fill="#efe9dc">Jupyter Notebook <tspan fill="#7f938a">35%</tspan></text>
+<rect x="440" y="265" width="9" height="9" fill="#7dd3c0"/><text class="mono" x="458" y="274" font-size="12.5" fill="#efe9dc">JavaScript <tspan fill="#7f938a">12%</tspan></text>
+<rect x="60" y="291" width="9" height="9" fill="#c7a564"/><text class="mono" x="78" y="300" font-size="12.5" fill="#efe9dc">TypeScript <tspan fill="#7f938a">9%</tspan></text>
+<rect x="250" y="291" width="9" height="9" fill="#2f9e78"/><text class="mono" x="268" y="300" font-size="12.5" fill="#efe9dc">CSS <tspan fill="#7f938a">6%</tspan></text>
+<rect x="440" y="291" width="9" height="9" fill="#efe9dc"/><text class="mono" x="458" y="300" font-size="12.5" fill="#efe9dc">HTML <tspan fill="#7f938a">3%</tspan></text>
+<text class="lbl" x="60" y="358">RECENTLY SHIPPED</text>
+<text class="mono" x="60" y="386" font-size="13" fill="#efe9dc"><tspan fill="#3ee0a5">▸</tspan> attestra <tspan fill="#7f938a">· 2026-12-13</tspan></text>
+<text class="mono" x="60" y="410" font-size="13" fill="#efe9dc"><tspan fill="#3ee0a5">▸</tspan> weather_osint <tspan fill="#7f938a">· 2026-11-14</tspan></text>
+<text class="mono" x="60" y="434" font-size="13" fill="#efe9dc"><tspan fill="#3ee0a5">▸</tspan> X-Real-Estate <tspan fill="#7f938a">· 2026-07-22</tspan></text>
+<line x1="660" y1="80" x2="660" y2="430" stroke="#3ee0a5" stroke-opacity=".12"/>
+<text class="lbl" x="700" y="98">LATEST TRANSMISSIONS  ·  MEDIUM</text>
+<text class="serif" x="700" y="122" font-size="15" font-style="italic" fill="#d9bd84">01</text>
+<text class="serif" x="736" y="122" font-size="21" fill="#efe9dc">How I Built a Multi-Agent AI System That</text>
+<text class="serif" x="736" y="146" font-size="21" fill="#efe9dc">Automates an Entire Business Workflow</text>
+<text class="lbl dim" x="736" y="172" style="font-size:9.5px">19 APR 2026</text>
+<line x1="700" y1="188" x2="1160" y2="188" stroke="#3ee0a5" stroke-opacity=".1"/>
+<text class="serif" x="700" y="214" font-size="15" font-style="italic" fill="#d9bd84">02</text>
+<text class="serif" x="736" y="214" font-size="21" fill="#efe9dc">Agentic AI: The Rise of Autonomous</text>
+<text class="serif" x="736" y="238" font-size="21" fill="#efe9dc">Intelligence in 2025</text>
+<text class="lbl dim" x="736" y="264" style="font-size:9.5px">15 NOV 2025</text>
+<line x1="700" y1="280" x2="1160" y2="280" stroke="#3ee0a5" stroke-opacity=".1"/>
+<text class="serif" x="700" y="306" font-size="15" font-style="italic" fill="#d9bd84">03</text>
+<text class="serif" x="736" y="306" font-size="21" fill="#efe9dc">We are on the verge of a shift so</text>
+<text class="serif" x="736" y="330" font-size="21" fill="#efe9dc">profound it will make the last two years…</text>
+<text class="lbl dim" x="736" y="356" style="font-size:9.5px">14 NOV 2025</text>
+<line x1="700" y1="372" x2="1160" y2="372" stroke="#3ee0a5" stroke-opacity=".1"/>
+</svg>
