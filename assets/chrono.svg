@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480">
+  <defs>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafff6"/><stop offset=".45" stop-color="#00ff9f"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff9f" stop-opacity="0"/><stop offset=".9" stop-color="#00ff9f" stop-opacity=".12"/><stop offset="1" stop-color="#00ff9f" stop-opacity=".5"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00ff9f" opacity=".035"/></pattern>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#10b981" opacity=".18"/></pattern>
+    <style>
+  .fut{font-family:'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif;font-weight:700} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#00ff9f}
+  .dim{fill:#5b8f7b}
+  .blink{animation:bl 1.1s steps(1) infinite} @keyframes bl{50%{opacity:0}}
+  .flick{animation:fl 7s infinite} @keyframes fl{0%,91%,100%{opacity:1}92%{opacity:.25}93%{opacity:1}95%{opacity:.5}96%{opacity:1}}
+  .boot{animation:boot 1.1s ease-out both} @keyframes boot{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+  .d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}.d5{animation-delay:1.25s}
+</style>
+  </defs>
+  <rect width="1200" height="480" fill="#020a07"/>
+<rect x="10" y="10" width="1180" height="460" fill="#04140e" fill-opacity=".55" stroke="#10b981" stroke-opacity=".22"/>
+<path d="M10 28 V10 H28" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
+<path d="M1190 28 V10 H1172" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
+<path d="M10 452 V470 H28" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
+<path d="M1190 452 V470 H1172" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
+<circle cx="34" cy="36" r="3.5" fill="#00ff9f" class="blink" filter="url(#gl)"/>
+<text class="lbl" x="48" y="40">CHRONO.TRACE</text>
+<line x1="26" y1="54" x2="1174" y2="54" stroke="#10b981" stroke-opacity=".18"/>
+<text class="lbl dim" x="1168" y="40" text-anchor="end">▲ EXPERIENCE  ·  ▼ HONOURS</text>
+<line x1="40" y1="245" x2="1160" y2="245" stroke="#00ff9f" stroke-opacity=".5" stroke-width="2"/>
+<circle cy="245" r="5" fill="#eafff6" filter="url(#gl2)"><animate attributeName="cx" values="40;1160" dur="5s" begin="0.00s" repeatCount="indefinite"/></circle>
+<circle cy="245" r="5" fill="#eafff6" filter="url(#gl2)"><animate attributeName="cx" values="40;1160" dur="5s" begin="1.66s" repeatCount="indefinite"/></circle>
+<circle cy="245" r="5" fill="#eafff6" filter="url(#gl2)"><animate attributeName="cx" values="40;1160" dur="5s" begin="3.32s" repeatCount="indefinite"/></circle>
+<path d="M165 245 V185" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="159" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 165 245)"/>
+<circle cx="165" cy="185" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="0.0s" repeatCount="indefinite"/></circle>
+<g class="boot d1"><text class="lbl dim" x="165" y="111" text-anchor="middle">2025→NOW</text><text class="fut" x="165" y="135" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">AI · CV · OSINT ENGINEER</text><text class="mono" x="165" y="155" text-anchor="middle" font-size="12" fill="#d1fae5">Vision Tech 360</text></g>
+<path d="M435 245 V185" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="429" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 435 245)"/>
+<circle cx="435" cy="185" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="0.5s" repeatCount="indefinite"/></circle>
+<g class="boot d2"><text class="lbl dim" x="435" y="111" text-anchor="middle">2026</text><text class="fut" x="435" y="135" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">FOUNDER</text><text class="mono" x="435" y="155" text-anchor="middle" font-size="12" fill="#d1fae5">XtarzVA · NIC Cohort 5</text></g>
+<path d="M705 245 V185" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="699" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 705 245)"/>
+<circle cx="705" cy="185" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="1.0s" repeatCount="indefinite"/></circle>
+<g class="boot d3"><text class="lbl dim" x="705" y="111" text-anchor="middle">2025</text><text class="fut" x="705" y="135" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">AGENTIC AI APPRENTICE</text><text class="mono" x="705" y="155" text-anchor="middle" font-size="12" fill="#d1fae5">AISkillBridge · Top 1%</text></g>
+<path d="M975 245 V185" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="969" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 975 245)"/>
+<circle cx="975" cy="185" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="1.5s" repeatCount="indefinite"/></circle>
+<g class="boot d4"><text class="lbl dim" x="975" y="111" text-anchor="middle">2023→NOW</text><text class="fut" x="975" y="135" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">FOUNDER &amp; CEO</text><text class="mono" x="975" y="155" text-anchor="middle" font-size="12" fill="#d1fae5">XtarzLab</text></g>
+<path d="M240 245 V305" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="234" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 240 245)"/>
+<circle cx="240" cy="305" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="0.0s" repeatCount="indefinite"/></circle>
+<g class="boot d1"><text class="lbl dim" x="240" y="335" text-anchor="middle">2026</text><text class="fut" x="240" y="359" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">WINNER</text><text class="mono" x="240" y="379" text-anchor="middle" font-size="12" fill="#d1fae5">NACTA AI Hackathon</text></g>
+<path d="M510 245 V305" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="504" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 510 245)"/>
+<circle cx="510" cy="305" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="0.5s" repeatCount="indefinite"/></circle>
+<g class="boot d2"><text class="lbl dim" x="510" y="335" text-anchor="middle">2026</text><text class="fut" x="510" y="359" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">RUNNER-UP</text><text class="mono" x="510" y="379" text-anchor="middle" font-size="12" fill="#d1fae5">TMUC AI Hackathon</text></g>
+<path d="M780 245 V305" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="774" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 780 245)"/>
+<circle cx="780" cy="305" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="1.0s" repeatCount="indefinite"/></circle>
+<g class="boot d3"><text class="lbl dim" x="780" y="335" text-anchor="middle">2026</text><text class="fut" x="780" y="359" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">SELECTED</text><text class="mono" x="780" y="379" text-anchor="middle" font-size="12" fill="#d1fae5">NIC Islamabad C5</text></g>
+<path d="M1050 245 V305" stroke="#00ff9f" stroke-opacity=".6" fill="none"/>
+<rect x="1044" y="239" width="12" height="12" fill="#020a07" stroke="#00ff9f" transform="rotate(45 1050 245)"/>
+<circle cx="1050" cy="305" r="5" fill="#00ff9f" filter="url(#gl)"><animate attributeName="r" values="4;7;4" dur="3s" begin="1.5s" repeatCount="indefinite"/></circle>
+<g class="boot d4"><text class="lbl dim" x="1050" y="335" text-anchor="middle">—</text><text class="fut" x="1050" y="359" text-anchor="middle" font-size="15" letter-spacing="2" fill="#00ff9f" filter="url(#gl)">RECOGNISED</text><text class="mono" x="1050" y="379" text-anchor="middle" font-size="12" fill="#d1fae5">K2X, City Univ. Peshawar</text></g>
+  <rect width="1200" height="480" fill="url(#scan)" pointer-events="none"/>
+</svg>

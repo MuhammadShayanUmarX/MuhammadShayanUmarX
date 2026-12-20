@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110">
+  <defs>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafff6"/><stop offset=".45" stop-color="#00ff9f"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff9f" stop-opacity="0"/><stop offset=".9" stop-color="#00ff9f" stop-opacity=".12"/><stop offset="1" stop-color="#00ff9f" stop-opacity=".5"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00ff9f" opacity=".035"/></pattern>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#10b981" opacity=".18"/></pattern>
+    <style>
+  .fut{font-family:'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif;font-weight:700} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#00ff9f}
+  .dim{fill:#5b8f7b}
+  .blink{animation:bl 1.1s steps(1) infinite} @keyframes bl{50%{opacity:0}}
+  .flick{animation:fl 7s infinite} @keyframes fl{0%,91%,100%{opacity:1}92%{opacity:.25}93%{opacity:1}95%{opacity:.5}96%{opacity:1}}
+  .boot{animation:boot 1.1s ease-out both} @keyframes boot{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+  .d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}.d5{animation-delay:1.25s}
+</style>
+  </defs>
+  <rect width="1200" height="110" fill="#020a07"/>
+
+  <text class="fut" x="40" y="62" font-size="15" fill="#00ff9f" filter="url(#gl)">[02]</text>
+  <text class="fut boot" x="100" y="64" font-size="30" letter-spacing="6" fill="url(#em)" filter="url(#gl)">CAPABILITIES<tspan class="blink" fill="#00ff9f">_</tspan></text>
+  <text class="lbl dim boot d1" x="102" y="88">THREE CORE PROTOCOLS</text>
+  <line x1="40" y1="100" x2="1160" y2="100" stroke="#10b981" stroke-opacity=".2"/>
+  <rect x="40" y="99" width="160" height="2" fill="#00ff9f" filter="url(#gl)"><animate attributeName="x" values="40;1000;40" dur="9s" repeatCount="indefinite"/></rect>
+  <rect width="1200" height="110" fill="url(#scan)" pointer-events="none"/>
+</svg>

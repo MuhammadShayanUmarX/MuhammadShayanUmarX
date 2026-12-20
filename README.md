@@ -1,67 +1,57 @@
-# Hi, I'm Muhammad Shayan Umar 👋
+<p align="center">
+  <a href="https://muhammadshayanumar.com"><img src="assets/hero.svg" width="100%" alt="Muhammad Shayan Umar: AI Engineer · OSINT Engineer · Senior Full-Stack"/></a>
+</p>
 
-**Founder & CEO @ [XtarzLab](https://xtarzlab.site) · AI Developer · Automation Architect**
+<p align="center">
+  <a href="https://muhammadshayanumar.com"><img src="https://img.shields.io/badge/PORTFOLIO-020a07?style=for-the-badge&logo=googlechrome&logoColor=00ff9f"/></a>
+  <a href="https://www.linkedin.com/in/muhammad-shayan-umar/"><img src="https://img.shields.io/badge/LINKEDIN-020a07?style=for-the-badge&logo=linkedin&logoColor=00ff9f"/></a>
+  <a href="https://medium.com/@shayanumarmuhammad"><img src="https://img.shields.io/badge/MEDIUM-020a07?style=for-the-badge&logo=medium&logoColor=00ff9f"/></a>
+  <a href="mailto:shayanumarmuhammad@gmail.com"><img src="https://img.shields.io/badge/EMAIL-020a07?style=for-the-badge&logo=gmail&logoColor=00ff9f"/></a>
+  <a href="https://www.fiverr.com/s/dDax2aY"><img src="https://img.shields.io/badge/FIVERR-020a07?style=for-the-badge&logo=fiverr&logoColor=00ff9f"/></a>
+</p>
 
-I build AI-powered systems that automate entire business workflows — from multi-agent pipelines to end-to-end SaaS products. Ranked among the **top 1% AI leaders at AISkillBridge**, I work at the intersection of applied AI research, engineering, and product vision.
+<img src="assets/ticker.svg" width="100%"/>
 
-📍 Rawalpindi, Pakistan  |  🌐 [xtarzlab.site](https://xtarzlab.site)  |  💼 [LinkedIn](https://www.linkedin.com/in/muhammad-shayan-umar)  |  🛒 [Fiverr](https://www.fiverr.com/s/dDax2aY)
+<img src="assets/t1.svg" width="100%" alt="01 Identity"/>
+<img src="assets/identity.svg" width="100%" alt="I build AI systems and open-source intelligence tools."/>
 
----
+<img src="assets/t2.svg" width="100%" alt="02 Capabilities"/>
+<img src="assets/capabilities.svg" width="100%" alt="Agentic AI · OSINT · Engineering"/>
 
-## 🚀 What I Build
+<img src="assets/t3.svg" width="100%" alt="03 Deployments"/>
+<p align="center">
+  <a href="https://xtarzva.site"><img src="assets/m-xtarzva.svg" width="99%" alt="XtarzVA"/></a>
+  <a href="https://attestra-five.vercel.app/"><img src="assets/m-attestra.svg" width="99%" alt="Attestra"/></a>
+  <a href="https://scale-sqr-frontend.vercel.app/"><img src="assets/m-scalesqr.svg" width="49%" alt="ScaleSqr"/></a>
+  <img src="assets/m-newsmap.svg" width="49%" alt="OSINT News Map"/>
+  <a href="https://cardio-ai-frontend.vercel.app/"><img src="assets/m-cvd.svg" width="49%" alt="CVD Risk Intelligence"/></a>
+  <img src="assets/m-thyroid.svg" width="49%" alt="Thyroid CNN-GAT"/>
+  <a href="https://social-x-rouge-eight.vercel.app/"><img src="assets/m-socialx.svg" width="49%" alt="SocialX"/></a>
+  <img src="assets/m-study.svg" width="49%" alt="StudyAssistant"/>
+  <a href="https://bughter.vercel.app/"><img src="assets/m-budgeter.svg" width="49%" alt="Budgeter"/></a>
+  <a href="https://alphaelitefitness.vercel.app/"><img src="assets/m-clients.svg" width="49%" alt="Client web builds"/></a>
+</p>
 
-- **Multi-Agent AI Systems** — autonomous agents that handle complex, multi-step business processes
-- **AI-Powered Web Apps & SaaS** — full-stack products with AI baked in at the core
-- **Business Automation Pipelines** — end-to-end workflow automation connecting tools, data, and teams
-- **Intelligent Assistants** — domain-specific AI assistants for education, health, and operations
-- **App Development** — mobile and web applications with real-world AI integration
+<img src="assets/t4.svg" width="100%" alt="04 Tech orbit"/>
+<img src="assets/orbit.svg" width="100%" alt="Stack: LangGraph, LangChain, RAG, PyTorch, OpenCV, OSINT tooling, FastAPI, Next.js, Docker, AWS"/>
 
----
+<img src="assets/t5.svg" width="100%" alt="05 Chronology"/>
+<img src="assets/chrono.svg" width="100%" alt="Experience and honours"/>
 
-## 🏗️ Featured Projects
+<img src="assets/t6.svg" width="100%" alt="06 Telemetry"/>
+<img src="assets/figures.svg" width="100%" alt="10+ products · 98% accuracy · 2 hackathon podiums · 3+ years"/>
 
-### 🫀 CardioAI
-End-to-end system for cardiovascular disease (CVD) risk assessment. Combines clinical data inputs with machine learning models to predict patient risk levels and support early diagnosis decisions.
+<p align="center">
+  <img src="profile-3d-contrib/profile-green-animate.svg" width="100%" alt="3D contribution graph"/>
+</p>
+<p align="center">
+  <img width="70%" src="https://streak-stats.demolab.com?user=MuhammadShayanUmarX&hide_border=true&background=020a07&ring=00ff9f&fire=00ff9f&currStreakLabel=00ff9f&sideLabels=d1fae5&dates=5b8f7b&currStreakNum=d1fae5&sideNums=d1fae5&stroke=065f46"/>
+</p>
 
-### 📚 XtarzLearn
-AI-powered study assistant that handles quiz generation, proposal writing, email drafting, content rephrasing, exam roadmap planning, and personalized learning support — all in one platform.
+<img src="assets/t7.svg" width="100%" alt="07 Archive"/>
+<img src="assets/archive.svg" width="100%" alt="Archive: CardioAI, XtarzLearn, LiverCare AI, RebelGym, SocialX v1"/>
 
-### 🫁 LiverCare AI
-Intelligent liver disease prediction system. Uses patient data and deep learning to assess liver health and flag early indicators of disease for medical review.
-
-### 💪 RebelGym
-High-performance landing page for a gym brand — built for conversions with modern UI, responsive design, and optimised load performance.
-
-### 📱 SocialX
-End-to-end social media automation system. Handles content scheduling, posting, engagement tracking, and multi-platform management autonomously.
-
----
-
-## 🧠 Tech Stack
-
-**AI & ML:** Python · LLMs · OpenAI API · LangChain · CrewAI · AutoGen · NLP · Deep Learning  
-**Backend:** FastAPI · Flask · Node.js · REST APIs  
-**Frontend:** React · TypeScript · Next.js · Streamlit · Flutter  
-**Automation:** n8n · Make.com · Zapier · Custom Agent Pipelines  
-**Databases:** PostgreSQL · MongoDB · Supabase · Firebase  
-**DevOps:** Docker · Vercel · Railway · GitHub Actions  
-
----
-
-## 📊 GitHub Stats
-
-![Muhammad Shayan Umar's GitHub Stats](https://github-readme-stats.vercel.app/api?username=MuhammadShayanUmarX&show_icons=true&theme=default&hide_border=true&count_private=true)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=MuhammadShayanUmarX&layout=compact&hide_border=true&theme=default)
-
----
-
-## 🤝 Work With Me
-
-I offer a **free 20-minute AI Automation Audit** — I'll map out exactly what AI can automate in your business.
-
-📧 Reach out via [LinkedIn](https://www.linkedin.com/in/muhammad-shayan-umar) or book directly at [xtarzlab.site](https://xtarzlab.site)
-
----
-
-*Muhammad Shayan Umar · Founder, XtarzLab · AI Developer & Automation Architect · Rawalpindi, Pakistan*
+<img src="assets/divider.svg" width="100%"/>
+<p align="center">
+  <a href="mailto:shayanumarmuhammad@gmail.com"><img src="assets/uplink.svg" width="100%" alt="Establish uplink: free 20-minute AI audit · muhammadshayanumar.com"/></a>
+</p>
