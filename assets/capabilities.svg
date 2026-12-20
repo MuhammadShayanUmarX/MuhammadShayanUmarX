@@ -2,8 +2,8 @@
   <defs>
     <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="#d9bd84"/><stop offset="1" stop-color="#a8854a"/></linearGradient>
-    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="#d9bd84"/><stop offset="1" stop-color="#c7a564"/></linearGradient>
+    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".035"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee0a5" stop-opacity="0"/><stop offset=".9" stop-color="#3ee0a5" stop-opacity=".05"/><stop offset="1" stop-color="#3ee0a5" stop-opacity=".22"/></linearGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#3ee0a5" opacity=".018"/></pattern>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#14966b" opacity=".18"/></pattern>
@@ -69,5 +69,4 @@
 <text class="mono" x="992" y="382" text-anchor="middle" font-size="12.5" fill="#7f938a">from model to interface to cloud.</text>
 <rect x="846" y="420" width="293" height="6" fill="#0b3d2e" fill-opacity=".5"/>
 <rect x="846" y="420" width="0" height="6" fill="#3ee0a5" filter="url(#gl)"><animate attributeName="width" values="0;278" dur="2.2s" begin="1.0s" fill="freeze"/></rect>
-  <rect width="1200" height="470" fill="url(#scan)" pointer-events="none"/>
 </svg>

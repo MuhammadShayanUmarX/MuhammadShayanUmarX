@@ -32,8 +32,8 @@ def svg(w, h, body, css=""):
   <defs>
     <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="{G}"/><stop offset="1" stop-color="{G2}"/></linearGradient>
-    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="{G}"/><stop offset="1" stop-color="#c7a564"/></linearGradient>
+    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".035"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{E1}" stop-opacity="0"/><stop offset=".9" stop-color="{E1}" stop-opacity=".05"/><stop offset="1" stop-color="{E1}" stop-opacity=".22"/></linearGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="{E1}" opacity=".018"/></pattern>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="{E2}" opacity=".18"/></pattern>
@@ -41,7 +41,6 @@ def svg(w, h, body, css=""):
   </defs>
   <rect width="{w}" height="{h}" fill="{BG}"/>
 {body}
-  <rect width="{w}" height="{h}" fill="url(#scan)" pointer-events="none"/>
 </svg>
 '''
 
@@ -52,7 +51,8 @@ def write(name, content):
 
 # ---------- HUD primitives ----------
 def hud(x, y, w, h, label=None, ident=None, c=18):
-    s = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PANEL}" fill-opacity=".55" stroke="{E2}" stroke-opacity=".22"/>']
+    fill = f'fill="{PANEL}" fill-opacity=".55"' if label else 'fill="none"'   # frame-only huds sit on top of art
+    s = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" {fill} stroke="{E2}" stroke-opacity=".22"/>']
     for (px, py, dx, dy) in ((x, y, 1, 1), (x+w, y, -1, 1), (x, y+h, 1, -1), (x+w, y+h, -1, -1)):
         s.append(f'<path d="M{px} {py+dy*c} V{py} H{px+dx*c}" fill="none" stroke="{G}" stroke-width="1.4"/>')
     if label:
@@ -168,6 +168,48 @@ def sphere(cx, cy, r, dur=20, F=36):
     return (f'<path d="{frames[0]}" fill="none" stroke="{E1}" stroke-opacity=".75" stroke-width="1" filter="url(#gl)">'
             f'<animate attributeName="d" values="{";".join(frames)}" dur="{dur}s" repeatCount="indefinite"/></path>')
 
+
+def _ll(lat, lon):
+    a, b = math.radians(lat), math.radians(lon)
+    return (math.cos(a)*math.sin(b), -math.sin(a), math.cos(a)*math.cos(b))
+
+def dot_globe(cx, cy, R, n=300, F=36, dur=40, hub=(33.7, 73.0), cities=()):
+    ga = math.pi * (3 - 5 ** .5)
+    pts = [(math.cos(ga*i)*math.sqrt(1-(1-2*(i+.5)/n)**2), 1-2*(i+.5)/n, math.sin(ga*i)*math.sqrt(1-(1-2*(i+.5)/n)**2)) for i in range(n)]
+    H0 = _ll(*hub)
+    arcs = []
+    for c in cities:
+        B = _ll(*c)
+        om = math.acos(max(-1, min(1, sum(a*b for a, b in zip(H0, B)))))
+        line = []
+        for k in range(25):
+            u = k / 24
+            w1, w2 = math.sin((1-u)*om)/math.sin(om), math.sin(u*om)/math.sin(om)
+            lift = 1 + .22*math.sin(math.pi*u)
+            line.append(tuple((w1*a + w2*b)*lift for a, b in zip(H0, B)))
+        arcs.append(line)
+    tilt = .38
+    D, A, C = [], [[] for _ in arcs], []
+    for f in range(F + 1):
+        t = 2*math.pi*f/F
+        P = [proj(rot3(p, tilt, t), cx, cy, R, d=6) for p in pts]
+        D.append(" ".join(f"M{x:.0f} {y:.0f}h0" for x, y in P))
+        for i, ln in enumerate(arcs):
+            Q = [proj(rot3(p, tilt, t), cx, cy, R, d=6) for p in ln]
+            A[i].append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in Q))
+        cs = [proj(rot3(_ll(*c), tilt, t), cx, cy, R, d=6) for c in (hub,) + tuple(cities)]
+        C.append(" ".join(f"M{x:.1f} {y:.1f}h0" for x, y in cs))
+    an = lambda v: f'<animate attributeName="d" values="{";".join(v)}" dur="{dur}s" repeatCount="indefinite"/>'
+    out = [f'<circle cx="{cx}" cy="{cy}" r="{R*1.02:.0f}" fill="{E1}" opacity=".04" filter="url(#gl2)"/>',
+           f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{E1}" stroke-opacity=".12"/>',
+           f'<path d="{D[0]}" stroke="{E1}" stroke-opacity=".85" stroke-width="2.6" stroke-linecap="round">{an(D)}</path>']
+    for i, v in enumerate(A):
+        out.append(f'<path d="{v[0]}" fill="none" stroke="{G}" stroke-opacity=".35" stroke-width="1">{an(v)}</path>')
+        out.append(f'<path d="{v[0]}" fill="none" stroke="#fbf3df" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="10 200" filter="url(#gl)">{an(v)}'
+                   f'<animate attributeName="stroke-dashoffset" values="0;-210" dur="{2.2+i*.3:.1f}s" repeatCount="indefinite"/></path>')
+    out.append(f'<path d="{C[0]}" stroke="{G}" stroke-width="6" stroke-linecap="round" filter="url(#gl)">{an(C)}</path>')
+    return "\n".join(out)
+
 def hud_rings(cx, cy, r):
     s = [f'<g fill="none" stroke="{E1}">',
          f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-opacity=".25" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" repeatCount="indefinite"/></circle>',
@@ -257,30 +299,36 @@ ARCHIVE = [("CardioAI", "CVD risk assessment, predecessor of CVD Risk Intel"),
 # ======================================================================
 # HERO
 # ======================================================================
-W, H = 1200, 600
+W, H = 1200, 620
+CITIES = ((51.5, -0.1), (40.7, -74.0), (25.2, 55.3), (1.35, 103.8), (37.8, -122.4), (35.7, 139.7), (-33.9, 151.2))
+def reveal(i, y, size, text):
+    return (f'<clipPath id="rv{i}"><rect x="0" y="{y-size}" width="1200" height="{size*1.15:.0f}"/></clipPath>'
+            f'<g clip-path="url(#rv{i})"><text class="fut" x="76" y="{y}" font-size="{size}" letter-spacing="7" fill="url(#em)">'
+            f'<animate attributeName="y" values="{y+size*1.1:.0f};{y}" dur="1.2s" begin="{.3+i*.25:.2f}s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/>{e(text)}</text></g>')
 write("hero.svg", svg(W, H, f'''
-  <rect width="{W}" height="{H}" fill="url(#dots)"/>
-  {stars(W, 380, 70)}
-  {grid_floor(W, 400, H)}
-  <ellipse cx="930" cy="280" rx="260" ry="200" fill="{E1}" opacity=".05" filter="url(#gl2)"/>
-  {hud_rings(930, 270, 125)}
-  {tesseract(930, 270, 64)}
-  <text class="lbl" x="930" y="460" text-anchor="middle">TESSERACT // 4D · ROT[XW,YZ]</text>
-  {beam(W, H, 7)}
-  <text class="lbl boot" x="80" y="110"><tspan class="blink">◉</tspan> NEURAL_OS v26.12  //  IDENTITY VERIFIED</text>
-  <g class="flick">
-    <text class="fut boot d1" x="76" y="205" font-size="80" letter-spacing="8" fill="url(#em)" filter="url(#gl)">MUHAMMAD</text>
-    <text class="fut boot d2" x="76" y="295" font-size="80" letter-spacing="8" fill="url(#em)" filter="url(#gl)">SHAYAN UMAR</text>
+  <rect width="{W}" height="{H}" fill="url(#dots)" opacity=".5"/>
+  {stars(W, H, 50)}
+  {dot_globe(880, 300, 215, cities=CITIES)}
+  <text class="lbl dim" x="880" y="560" text-anchor="middle">ISLAMABAD → WORLD  ·  LIVE SIGNAL MESH</text>
+  <text class="lbl boot" x="80" y="118">● NEURAL_OS · v26.12</text>
+  <line class="boot" x1="80" y1="134" x2="300" y2="134" stroke="{G}" stroke-opacity=".5"/>
+  {reveal(0, 222, 76, "MUHAMMAD")}
+  {reveal(1, 306, 76, "SHAYAN UMAR")}
+  <text class="serif boot d4" x="80" y="366" font-size="27" font-style="italic" fill="{TXT}">Engineering intelligence from the</text>
+  <text class="serif boot d4" x="80" y="400" font-size="27" font-style="italic" fill="{TXT}">world's public signals.</text>
+  <g class="mono boot d5" font-size="12" letter-spacing="3">
+    <text x="80" y="456" fill="{E1}">AI ENGINEER  ·  OSINT ENGINEER  ·  SENIOR FULL-STACK</text>
+    <text x="80" y="482" fill="{DIM}">FOUNDER, XTARZVA &amp; XTARZLAB  ·  33.68°N 73.05°E</text>
   </g>
-  <rect class="boot d3" x="80" y="323" width="56" height="1.5" fill="{G}"/>
-  <text class="mono boot d3" x="150" y="328" font-size="14" letter-spacing="4" fill="{TXT}">AI ENGINEER · OSINT ENGINEER · SENIOR FULL-STACK</text>
-  <g class="mono boot d4" font-size="12" letter-spacing="2">
-    <text x="80" y="372" fill="{DIM}">&gt; ROLE ........ <tspan fill="{E1}">FOUNDER · XTARZVA &amp; XTARZLAB</tspan></text>
-    <text x="80" y="396" fill="{DIM}">&gt; COORDS ...... <tspan fill="{E1}">33.6844°N 73.0479°E · ISLAMABAD</tspan></text>
-    <text x="80" y="420" fill="{DIM}">&gt; STATUS ...... <tspan fill="{E1}">BUILDING THE FUTURE</tspan><tspan class="blink" fill="{E1}"> █</tspan></text>
+  <g class="boot d5">
+    <rect x="80" y="514" width="190" height="40" fill="{G}"/>
+    <text class="mono" x="175" y="539" text-anchor="middle" font-size="12" letter-spacing="3" fill="{BG}" font-weight="700">VIEW PORTFOLIO ↗</text>
+    <rect x="284" y="514" width="170" height="40" fill="none" stroke="{G}" stroke-opacity=".6"/>
+    <text class="mono" x="369" y="539" text-anchor="middle" font-size="12" letter-spacing="3" fill="{G}">OPEN FOR WORK</text>
+    <circle cx="300" cy="534" r="0"/>
   </g>
   {hud(20, 20, W-40, H-40)}
-  <text class="lbl dim" x="{W-50}" y="56" text-anchor="end">SYS.TIME // MMXXVI</text>'''))
+  <text class="lbl dim" x="{W-50}" y="56" text-anchor="end">MMXXVI</text>'''))
 
 # ======================================================================
 # TICKER
@@ -376,7 +424,6 @@ for idx, (slug, cat, ttl, desc, metric, stack, live, shape) in enumerate(PROJECT
     else:
         s.append(f'<circle cx="44" cy="{H-31}" r="4" fill="{DIM}"/><text class="lbl dim" x="58" y="{H-27}">STATUS: PRIVATE BUILD</text>'
                  f'<text class="lbl dim" x="{W-40}" y="{H-27}" text-anchor="end">[ CLASSIFIED ]</text>')
-    s.append(beam(W, H, 5 + idx % 4))
     write(f"m-{slug}.svg", svg(W, H, "\n".join(s)))
 
 # ======================================================================
@@ -465,10 +512,10 @@ write("uplink.svg", svg(W, H, f'''
   {stars(W, 320, 40)}
   {grid_floor(W, 330, H, dur=2.5)}
   {waves}
-  {solid("octa", 600, 150, 34, 8, spin=(1, 2), width=1.6)}
+  {tesseract(600, 150, 30)}
   <text class="fut boot" x="600" y="262" text-anchor="middle" font-size="46" letter-spacing="10" fill="url(#em)" filter="url(#gl)">ESTABLISH UPLINK</text>
   <text class="mono boot d1" x="600" y="296" text-anchor="middle" font-size="14" letter-spacing="3" fill="{TXT}">AI AGENTS · OSINT &amp; DATA INTELLIGENCE · AI-NATIVE PRODUCTS</text>
   <rect class="boot d2" x="430" y="318" width="340" height="44" fill="{E3}" fill-opacity=".3" stroke="{G}"/>
   <text class="lbl boot d2" x="600" y="345" text-anchor="middle" style="font-size:13px">[ FREE 20-MIN AI AUDIT ▸ ]</text>
-  <text class="lbl dim boot d3" x="600" y="392" text-anchor="middle">MUHAMMADSHAYANUMAR.COM  ·  TRANSMISSION OPEN</text>
+  <text class="lbl dim boot d3" x="600" y="392" text-anchor="middle">PORTFOLIOCEO-TWO.VERCEL.APP  ·  TRANSMISSION OPEN</text>
   {hud(14, 14, W-28, H-28)}'''))

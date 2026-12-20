@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://muhammadshayanumar.com"><img src="assets/hero.svg" width="100%" alt="Muhammad Shayan Umar: AI Engineer · OSINT Engineer · Senior Full-Stack"/></a>
+  <a href="https://portfolioceo-two.vercel.app/"><img src="assets/hero.svg" width="100%" alt="Muhammad Shayan Umar: AI Engineer · OSINT Engineer · Senior Full-Stack"/></a>
 </p>
 
 <p align="center">
-  <a href="https://muhammadshayanumar.com"><img src="https://img.shields.io/badge/PORTFOLIO-030907?style=for-the-badge&logo=googlechrome&logoColor=d9bd84"/></a>
+  <a href="https://portfolioceo-two.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-030907?style=for-the-badge&logo=googlechrome&logoColor=d9bd84"/></a>
   <a href="https://www.linkedin.com/in/muhammad-shayan-umar/"><img src="https://img.shields.io/badge/LINKEDIN-030907?style=for-the-badge&logo=linkedin&logoColor=d9bd84"/></a>
   <a href="https://medium.com/@shayanumarmuhammad"><img src="https://img.shields.io/badge/MEDIUM-030907?style=for-the-badge&logo=medium&logoColor=d9bd84"/></a>
   <a href="mailto:shayanumarmuhammad@gmail.com"><img src="https://img.shields.io/badge/EMAIL-030907?style=for-the-badge&logo=gmail&logoColor=d9bd84"/></a>
@@ -53,5 +53,5 @@
 
 <img src="assets/divider.svg" width="100%"/>
 <p align="center">
-  <a href="mailto:shayanumarmuhammad@gmail.com"><img src="assets/uplink.svg" width="100%" alt="Establish uplink: free 20-minute AI audit · muhammadshayanumar.com"/></a>
+  <a href="mailto:shayanumarmuhammad@gmail.com"><img src="assets/uplink.svg" width="100%" alt="Establish uplink: free 20-minute AI audit · portfolioceo-two.vercel.app"/></a>
 </p>
