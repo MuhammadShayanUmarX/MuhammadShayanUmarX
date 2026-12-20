@@ -1,52 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
   <defs>
-    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafff6"/><stop offset=".45" stop-color="#00ff9f"/><stop offset="1" stop-color="#10b981"/></linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff9f" stop-opacity="0"/><stop offset=".9" stop-color="#00ff9f" stop-opacity=".12"/><stop offset="1" stop-color="#00ff9f" stop-opacity=".5"/></linearGradient>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00ff9f" opacity=".035"/></pattern>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#10b981" opacity=".18"/></pattern>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="#d9bd84"/><stop offset="1" stop-color="#a8854a"/></linearGradient>
+    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee0a5" stop-opacity="0"/><stop offset=".9" stop-color="#3ee0a5" stop-opacity=".05"/><stop offset="1" stop-color="#3ee0a5" stop-opacity=".22"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#3ee0a5" opacity=".018"/></pattern>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#14966b" opacity=".18"/></pattern>
     <style>
-  .fut{font-family:'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif;font-weight:700} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
-  .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#00ff9f}
-  .dim{fill:#5b8f7b}
+  .fut{font-family:'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif;font-weight:600} .serif{font-family:'Cormorant Garamond','Playfair Display',Didot,Georgia,serif} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#d9bd84}
+  .dim{fill:#7f938a}
   .blink{animation:bl 1.1s steps(1) infinite} @keyframes bl{50%{opacity:0}}
   .flick{animation:fl 7s infinite} @keyframes fl{0%,91%,100%{opacity:1}92%{opacity:.25}93%{opacity:1}95%{opacity:.5}96%{opacity:1}}
   .boot{animation:boot 1.1s ease-out both} @keyframes boot{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
   .d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}.d5{animation-delay:1.25s}
 </style>
   </defs>
-  <rect width="1200" height="400" fill="#020a07"/>
-<rect x="20" y="10" width="560" height="380" fill="#04140e" fill-opacity=".55" stroke="#10b981" stroke-opacity=".22"/>
-<path d="M20 28 V10 H38" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<path d="M580 28 V10 H562" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<path d="M20 372 V390 H38" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<path d="M580 372 V390 H562" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<circle cx="44" cy="36" r="3.5" fill="#00ff9f" class="blink" filter="url(#gl)"/>
+  <rect width="1200" height="400" fill="#030907"/>
+<rect x="20" y="10" width="560" height="380" fill="#061410" fill-opacity=".55" stroke="#14966b" stroke-opacity=".22"/>
+<path d="M20 28 V10 H38" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M580 28 V10 H562" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M20 372 V390 H38" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M580 372 V390 H562" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<circle cx="44" cy="36" r="3" fill="#3ee0a5" class="blink"/>
 <text class="lbl" x="58" y="40">IDENTITY.LOG</text>
-<line x1="36" y1="54" x2="564" y2="54" stroke="#10b981" stroke-opacity=".18"/>
+<line x1="36" y1="54" x2="564" y2="54" stroke="#14966b" stroke-opacity=".18"/>
+<rect x="20" y="10" width="168" height="380" fill="url(#sheen)"><animate attributeName="x" values="-148;580" dur="9s" repeatCount="indefinite"/></rect>
 <text class="lbl dim" x="558" y="40" text-anchor="end">PID 0001</text>
-<rect x="600" y="10" width="580" height="380" fill="#04140e" fill-opacity=".55" stroke="#10b981" stroke-opacity=".22"/>
-<path d="M600 28 V10 H618" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<path d="M1180 28 V10 H1162" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<path d="M600 372 V390 H618" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<path d="M1180 372 V390 H1162" fill="none" stroke="#00ff9f" stroke-width="2" filter="url(#gl)"/>
-<circle cx="624" cy="36" r="3.5" fill="#00ff9f" class="blink" filter="url(#gl)"/>
+<rect x="600" y="10" width="580" height="380" fill="#061410" fill-opacity=".55" stroke="#14966b" stroke-opacity=".22"/>
+<path d="M600 28 V10 H618" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M1180 28 V10 H1162" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M600 372 V390 H618" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<path d="M1180 372 V390 H1162" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
+<circle cx="624" cy="36" r="3" fill="#3ee0a5" class="blink"/>
 <text class="lbl" x="638" y="40">SYSTEM.SPECS</text>
-<line x1="616" y1="54" x2="1164" y2="54" stroke="#10b981" stroke-opacity=".18"/>
+<line x1="616" y1="54" x2="1164" y2="54" stroke="#14966b" stroke-opacity=".18"/>
+<rect x="600" y="10" width="174" height="380" fill="url(#sheen)"><animate attributeName="x" values="426;1180" dur="9s" repeatCount="indefinite"/></rect>
 <text class="lbl dim" x="1158" y="40" text-anchor="end">READ-ONLY</text>
-<text class="mono boot d1" x="50" y="104" font-size="19" fill="#d1fae5">I build AI systems and open-source</text>
-<text class="mono boot d2" x="50" y="136" font-size="19" fill="#d1fae5">intelligence tools: agents that act on real</text>
-<text class="mono boot d3" x="50" y="168" font-size="19" fill="#d1fae5">data, pipelines that turn public signals</text>
-<text class="mono boot d4" x="50" y="200" font-size="19" fill="#d1fae5">into evidence, and full-stack products</text>
-<text class="mono boot d5" x="50" y="232" font-size="19" fill="#d1fae5">people use every day.</text>
-<text class="mono blink" x="50" y="272" font-size="19" fill="#00ff9f">█</text>
+<text class="mono boot d1" x="50" y="104" font-size="19" fill="#efe9dc">I build AI systems and open-source</text>
+<text class="mono boot d2" x="50" y="136" font-size="19" fill="#efe9dc">intelligence tools: agents that act on real</text>
+<text class="mono boot d3" x="50" y="168" font-size="19" fill="#efe9dc">data, pipelines that turn public signals</text>
+<text class="mono boot d4" x="50" y="200" font-size="19" fill="#efe9dc">into evidence, and full-stack products</text>
+<text class="mono boot d5" x="50" y="232" font-size="19" fill="#efe9dc">people use every day.</text>
+<text class="mono blink" x="50" y="272" font-size="19" fill="#3ee0a5">█</text>
 <text class="lbl dim" x="50" y="354" style="letter-spacing:1.5px">ASK ME → AGENTIC AI · RAG · KNOWLEDGE GRAPHS · OSINT · CV</text>
-<g class="boot d1"><text class="lbl dim" x="630" y="100">CURRENT_ROLE</text><text class="mono" x="790" y="100" font-size="14" fill="#d1fae5">AI, CV &amp; OSINT Engineer @ Vision Tech 360</text><line x1="630" y1="116" x2="1150" y2="116" stroke="#10b981" stroke-opacity=".12"/></g>
-<g class="boot d2"><text class="lbl dim" x="630" y="146">FOUNDER</text><text class="mono" x="790" y="146" font-size="14" fill="#d1fae5">XtarzVA · XtarzLab</text><line x1="630" y1="162" x2="1150" y2="162" stroke="#10b981" stroke-opacity=".12"/></g>
-<g class="boot d3"><text class="lbl dim" x="630" y="192">PROGRAM</text><text class="mono" x="790" y="192" font-size="14" fill="#d1fae5">NIC Islamabad, Cohort 5</text><line x1="630" y1="208" x2="1150" y2="208" stroke="#10b981" stroke-opacity=".12"/></g>
-<g class="boot d4"><text class="lbl dim" x="630" y="238">HONOURS</text><text class="mono" x="790" y="238" font-size="14" fill="#d1fae5">Winner NACTA 2026 · Runner-up TMUC 2026</text><line x1="630" y1="254" x2="1150" y2="254" stroke="#10b981" stroke-opacity=".12"/></g>
-<g class="boot d5"><text class="lbl dim" x="630" y="284">FOCUS</text><text class="mono" x="790" y="284" font-size="14" fill="#d1fae5">Agentic AI · RAG/GraphRAG · OSINT · CV</text><line x1="630" y1="300" x2="1150" y2="300" stroke="#10b981" stroke-opacity=".12"/></g>
-<g class="boot d5"><text class="lbl dim" x="630" y="330">LOCATION</text><text class="mono" x="790" y="330" font-size="14" fill="#d1fae5">Islamabad, PK · UTC+5 · Remote-ready</text><line x1="630" y1="346" x2="1150" y2="346" stroke="#10b981" stroke-opacity=".12"/></g>
+<g class="boot d1"><text class="lbl dim" x="630" y="100">CURRENT_ROLE</text><text class="mono" x="790" y="100" font-size="14" fill="#efe9dc">AI, CV &amp; OSINT Engineer @ Vision Tech 360</text><line x1="630" y1="116" x2="1150" y2="116" stroke="#14966b" stroke-opacity=".12"/></g>
+<g class="boot d2"><text class="lbl dim" x="630" y="146">FOUNDER</text><text class="mono" x="790" y="146" font-size="14" fill="#efe9dc">XtarzVA · XtarzLab</text><line x1="630" y1="162" x2="1150" y2="162" stroke="#14966b" stroke-opacity=".12"/></g>
+<g class="boot d3"><text class="lbl dim" x="630" y="192">PROGRAM</text><text class="mono" x="790" y="192" font-size="14" fill="#efe9dc">NIC Islamabad, Cohort 5</text><line x1="630" y1="208" x2="1150" y2="208" stroke="#14966b" stroke-opacity=".12"/></g>
+<g class="boot d4"><text class="lbl dim" x="630" y="238">HONOURS</text><text class="mono" x="790" y="238" font-size="14" fill="#efe9dc">Winner NACTA 2026 · Runner-up TMUC 2026</text><line x1="630" y1="254" x2="1150" y2="254" stroke="#14966b" stroke-opacity=".12"/></g>
+<g class="boot d5"><text class="lbl dim" x="630" y="284">FOCUS</text><text class="mono" x="790" y="284" font-size="14" fill="#efe9dc">Agentic AI · RAG/GraphRAG · OSINT · CV</text><line x1="630" y1="300" x2="1150" y2="300" stroke="#14966b" stroke-opacity=".12"/></g>
+<g class="boot d5"><text class="lbl dim" x="630" y="330">LOCATION</text><text class="mono" x="790" y="330" font-size="14" fill="#efe9dc">Islamabad, PK · UTC+5 · Remote-ready</text><line x1="630" y1="346" x2="1150" y2="346" stroke="#14966b" stroke-opacity=".12"/></g>
   <rect width="1200" height="400" fill="url(#scan)" pointer-events="none"/>
 </svg>

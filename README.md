@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://muhammadshayanumar.com"><img src="https://img.shields.io/badge/PORTFOLIO-020a07?style=for-the-badge&logo=googlechrome&logoColor=00ff9f"/></a>
-  <a href="https://www.linkedin.com/in/muhammad-shayan-umar/"><img src="https://img.shields.io/badge/LINKEDIN-020a07?style=for-the-badge&logo=linkedin&logoColor=00ff9f"/></a>
-  <a href="https://medium.com/@shayanumarmuhammad"><img src="https://img.shields.io/badge/MEDIUM-020a07?style=for-the-badge&logo=medium&logoColor=00ff9f"/></a>
-  <a href="mailto:shayanumarmuhammad@gmail.com"><img src="https://img.shields.io/badge/EMAIL-020a07?style=for-the-badge&logo=gmail&logoColor=00ff9f"/></a>
-  <a href="https://www.fiverr.com/s/dDax2aY"><img src="https://img.shields.io/badge/FIVERR-020a07?style=for-the-badge&logo=fiverr&logoColor=00ff9f"/></a>
+  <a href="https://muhammadshayanumar.com"><img src="https://img.shields.io/badge/PORTFOLIO-030907?style=for-the-badge&logo=googlechrome&logoColor=d9bd84"/></a>
+  <a href="https://www.linkedin.com/in/muhammad-shayan-umar/"><img src="https://img.shields.io/badge/LINKEDIN-030907?style=for-the-badge&logo=linkedin&logoColor=d9bd84"/></a>
+  <a href="https://medium.com/@shayanumarmuhammad"><img src="https://img.shields.io/badge/MEDIUM-030907?style=for-the-badge&logo=medium&logoColor=d9bd84"/></a>
+  <a href="mailto:shayanumarmuhammad@gmail.com"><img src="https://img.shields.io/badge/EMAIL-030907?style=for-the-badge&logo=gmail&logoColor=d9bd84"/></a>
+  <a href="https://www.fiverr.com/s/dDax2aY"><img src="https://img.shields.io/badge/FIVERR-030907?style=for-the-badge&logo=fiverr&logoColor=d9bd84"/></a>
 </p>
 
 <img src="assets/ticker.svg" width="100%"/>
@@ -45,7 +45,7 @@
   <img src="profile-3d-contrib/profile-green-animate.svg" width="100%" alt="3D contribution graph"/>
 </p>
 <p align="center">
-  <img width="70%" src="https://streak-stats.demolab.com?user=MuhammadShayanUmarX&hide_border=true&background=020a07&ring=00ff9f&fire=00ff9f&currStreakLabel=00ff9f&sideLabels=d1fae5&dates=5b8f7b&currStreakNum=d1fae5&sideNums=d1fae5&stroke=065f46"/>
+  <img width="70%" src="https://streak-stats.demolab.com?user=MuhammadShayanUmarX&hide_border=true&background=030907&ring=d9bd84&fire=3ee0a5&currStreakLabel=d9bd84&sideLabels=efe9dc&dates=7f938a&currStreakNum=efe9dc&sideNums=efe9dc&stroke=0b3d2e"/>
 </p>
 
 <img src="assets/t7.svg" width="100%" alt="07 Archive"/>

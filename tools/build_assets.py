@@ -10,15 +10,16 @@ os.makedirs(OUT)
 random.seed(26)
 
 # ---------- palette & type ----------
-BG, PANEL = "#020a07", "#04140e"
-E1, E2, E3 = "#00ff9f", "#10b981", "#065f46"   # bright / emerald / deep
-TXT, DIM = "#d1fae5", "#5b8f7b"
+BG, PANEL = "#030907", "#061410"
+E1, E2, E3 = "#3ee0a5", "#14966b", "#0b3d2e"   # emerald / mid / deep
+G, G2 = "#d9bd84", "#a8854a"                   # champagne gold
+TXT, DIM = "#efe9dc", "#7f938a"
 FUT = "'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif"
 MONO = "'JetBrains Mono','Fira Code',Consolas,monospace"
 
 CSS = f'''
-  .fut{{font-family:{FUT};font-weight:700}} .mono{{font-family:{MONO}}}
-  .lbl{{font-family:{MONO};font-size:11px;letter-spacing:3px;fill:{E1}}}
+  .fut{{font-family:{FUT};font-weight:600}} .serif{{font-family:'Cormorant Garamond','Playfair Display',Didot,Georgia,serif}} .mono{{font-family:{MONO}}}
+  .lbl{{font-family:{MONO};font-size:11px;letter-spacing:3px;fill:{G}}}
   .dim{{fill:{DIM}}}
   .blink{{animation:bl 1.1s steps(1) infinite}} @keyframes bl{{50%{{opacity:0}}}}
   .flick{{animation:fl 7s infinite}} @keyframes fl{{0%,91%,100%{{opacity:1}}92%{{opacity:.25}}93%{{opacity:1}}95%{{opacity:.5}}96%{{opacity:1}}}}
@@ -29,11 +30,12 @@ CSS = f'''
 def svg(w, h, body, css=""):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
   <defs>
-    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafff6"/><stop offset=".45" stop-color="{E1}"/><stop offset="1" stop-color="{E2}"/></linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{E1}" stop-opacity="0"/><stop offset=".9" stop-color="{E1}" stop-opacity=".12"/><stop offset="1" stop-color="{E1}" stop-opacity=".5"/></linearGradient>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="{E1}" opacity=".035"/></pattern>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="{G}"/><stop offset="1" stop-color="{G2}"/></linearGradient>
+    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{E1}" stop-opacity="0"/><stop offset=".9" stop-color="{E1}" stop-opacity=".05"/><stop offset="1" stop-color="{E1}" stop-opacity=".22"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="{E1}" opacity=".018"/></pattern>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="{E2}" opacity=".18"/></pattern>
     <style>{CSS}{css}</style>
   </defs>
@@ -52,11 +54,12 @@ def write(name, content):
 def hud(x, y, w, h, label=None, ident=None, c=18):
     s = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PANEL}" fill-opacity=".55" stroke="{E2}" stroke-opacity=".22"/>']
     for (px, py, dx, dy) in ((x, y, 1, 1), (x+w, y, -1, 1), (x, y+h, 1, -1), (x+w, y+h, -1, -1)):
-        s.append(f'<path d="M{px} {py+dy*c} V{py} H{px+dx*c}" fill="none" stroke="{E1}" stroke-width="2" filter="url(#gl)"/>')
+        s.append(f'<path d="M{px} {py+dy*c} V{py} H{px+dx*c}" fill="none" stroke="{G}" stroke-width="1.4"/>')
     if label:
-        s.append(f'<circle cx="{x+24}" cy="{y+26}" r="3.5" fill="{E1}" class="blink" filter="url(#gl)"/>')
+        s.append(f'<circle cx="{x+24}" cy="{y+26}" r="3" fill="{E1}" class="blink"/>')
         s.append(f'<text class="lbl" x="{x+38}" y="{y+30}">{e(label)}</text>')
         s.append(f'<line x1="{x+16}" y1="{y+44}" x2="{x+w-16}" y2="{y+44}" stroke="{E2}" stroke-opacity=".18"/>')
+    s.append(f'<rect x="{x}" y="{y}" width="{w*.3:.0f}" height="{h}" fill="url(#sheen)"><animate attributeName="x" values="{x-w*.3:.0f};{x+w:.0f}" dur="9s" repeatCount="indefinite"/></rect>')
     if ident:
         s.append(f'<text class="lbl dim" x="{x+w-22}" y="{y+30}" text-anchor="end">{e(ident)}</text>')
     return "\n".join(s)
@@ -70,12 +73,12 @@ def grid_floor(w, top, bottom, n=12, dur=3):
     s = [f'<clipPath id="floor"><rect x="0" y="{top}" width="{w}" height="{bottom-top}"/></clipPath>',
          f'<g clip-path="url(#floor)" stroke="{E1}" fill="none">']
     for i in range(-20, 21):
-        s.append(f'<line x1="{vx}" y1="{top-60}" x2="{vx + i*130}" y2="{bottom}" stroke-opacity=".22"/>')
+        s.append(f'<line x1="{vx}" y1="{top-60}" x2="{vx + i*130}" y2="{bottom}" stroke-opacity=".12"/>')
     F = 20
     for i in range(n):
         ys = [f"{top + (bottom-top)*((i + f/F)/n)**2:.1f}" for f in range(F + 1)]
         vals = ";".join(ys)
-        s.append(f'<line x1="0" x2="{w}" y1="{ys[0]}" y2="{ys[0]}" stroke-opacity="{.08 + .5*i/n:.2f}">'
+        s.append(f'<line x1="0" x2="{w}" y1="{ys[0]}" y2="{ys[0]}" stroke-opacity="{.05 + .3*i/n:.2f}">'
                  f'<animate attributeName="y1" values="{vals}" dur="{dur}s" repeatCount="indefinite"/>'
                  f'<animate attributeName="y2" values="{vals}" dur="{dur}s" repeatCount="indefinite"/></line>')
     s.append('</g>')
@@ -117,7 +120,7 @@ def proj(p, cx, cy, s, d=4.5):
     k = d / (d + p[2])
     return cx + p[0]*s*k, cy + p[1]*s*k
 
-def solid(name, cx, cy, size, dur=14, F=60, spin=(1, 2), width=1.4):
+def solid(name, cx, cy, size, dur=14, F=40, spin=(1, 2), width=1.4):
     verts = SOLIDS[name]
     r = max(math.dist(v, (0,0,0)) for v in verts)
     verts = [tuple(c / r for c in v) for v in verts]
@@ -127,10 +130,12 @@ def solid(name, cx, cy, size, dur=14, F=60, spin=(1, 2), width=1.4):
         t = 2 * math.pi * f / F
         P = [proj(rot3(v, t*spin[0] + .4, t*spin[1]), cx, cy, size) for v in verts]
         frames.append(" ".join(f"M{P[i][0]:.1f} {P[i][1]:.1f}L{P[j][0]:.1f} {P[j][1]:.1f}" for i, j in ed))
-    return (f'<path d="{frames[0]}" fill="none" stroke="{E1}" stroke-width="{width}" stroke-linecap="round" filter="url(#gl)">'
-            f'<animate attributeName="d" values="{";".join(frames)}" dur="{dur}s" repeatCount="indefinite"/></path>')
+    v = ";".join(frames)
+    return (f'<path d="{frames[0]}" fill="none" stroke="{G}" stroke-width="4" stroke-opacity=".07"><animate attributeName="d" values="{v}" dur="{dur}s" repeatCount="indefinite"/></path>'
+            f'<path d="{frames[0]}" fill="none" stroke="{E1}" stroke-width="{width*.8:.2f}" stroke-linecap="round" filter="url(#gl)">'
+            f'<animate attributeName="d" values="{v}" dur="{dur}s" repeatCount="indefinite"/></path>')
 
-def tesseract(cx, cy, size, dur=16, F=90):
+def tesseract(cx, cy, size, dur=18, F=60):
     V = list(itertools.product((-1, 1), repeat=4))
     ed = [(i, j) for i, j in itertools.combinations(range(16), 2) if sum(a != b for a, b in zip(V[i], V[j])) == 1]
     frames = []
@@ -145,10 +150,10 @@ def tesseract(cx, cy, size, dur=16, F=90):
             P.append(proj(rot3((x*k, y*k, z*k), .35, .6), cx, cy, size, d=5))
         frames.append(" ".join(f"M{P[i][0]:.1f} {P[i][1]:.1f}L{P[j][0]:.1f} {P[j][1]:.1f}" for i, j in ed))
     vals = ";".join(frames)
-    return (f'<path d="{frames[0]}" fill="none" stroke="{E1}" stroke-width="5" stroke-opacity=".12" filter="url(#gl2)"><animate attributeName="d" values="{vals}" dur="{dur}s" repeatCount="indefinite"/></path>'
-            f'<path d="{frames[0]}" fill="none" stroke="#b9ffe0" stroke-width="1.3" stroke-linecap="round" filter="url(#gl)"><animate attributeName="d" values="{vals}" dur="{dur}s" repeatCount="indefinite"/></path>')
+    return (f'<path d="{frames[0]}" fill="none" stroke="{G}" stroke-width="4" stroke-opacity=".10" filter="url(#gl2)"><animate attributeName="d" values="{vals}" dur="{dur}s" repeatCount="indefinite"/></path>'
+            f'<path d="{frames[0]}" fill="none" stroke="{E1}" stroke-width="1.1" stroke-linecap="round" filter="url(#gl)"><animate attributeName="d" values="{vals}" dur="{dur}s" repeatCount="indefinite"/></path>')
 
-def sphere(cx, cy, r, dur=20, F=48):
+def sphere(cx, cy, r, dur=20, F=36):
     lines = []
     for lat in (-60, -30, 0, 30, 60):
         a = math.radians(lat)
@@ -166,7 +171,7 @@ def sphere(cx, cy, r, dur=20, F=48):
 def hud_rings(cx, cy, r):
     s = [f'<g fill="none" stroke="{E1}">',
          f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-opacity=".25" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" repeatCount="indefinite"/></circle>',
-         f'<circle cx="{cx}" cy="{cy}" r="{r+16}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="60 {2*math.pi*(r+16)/3-60:.0f}" filter="url(#gl)"><animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="18s" repeatCount="indefinite"/></circle>']
+         f'<circle cx="{cx}" cy="{cy}" r="{r+16}" stroke="{G}" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="60 {2*math.pi*(r+16)/3-60:.0f}" filter="url(#gl)"><animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="18s" repeatCount="indefinite"/></circle>']
     for k in range(72):
         a = 2*math.pi*k/72; l = 10 if k % 6 == 0 else 4
         s.append(f'<line x1="{cx+(r+28)*math.cos(a):.1f}" y1="{cy+(r+28)*math.sin(a):.1f}" x2="{cx+(r+28+l)*math.cos(a):.1f}" y2="{cy+(r+28+l)*math.sin(a):.1f}" stroke-opacity=".35"/>')
@@ -178,7 +183,7 @@ def chips(x, y, items, maxx):
     for it in items:
         w = len(it) * 7.2 + 18
         if cx + w > maxx: break
-        s.append(f'<rect x="{cx}" y="{y-14}" width="{w:.0f}" height="22" fill="{E3}" fill-opacity=".35" stroke="{E2}" stroke-opacity=".5"/>'
+        s.append(f'<rect x="{cx}" y="{y-14}" width="{w:.0f}" height="22" fill="{E3}" fill-opacity=".25" stroke="{G}" stroke-opacity=".35"/>'
                  f'<text class="mono" x="{cx+9}" y="{y+1}" font-size="11" fill="{TXT}">{e(it)}</text>')
         cx += w + 8
     return "\n".join(s)
@@ -267,8 +272,8 @@ write("hero.svg", svg(W, H, f'''
     <text class="fut boot d1" x="76" y="205" font-size="80" letter-spacing="8" fill="url(#em)" filter="url(#gl)">MUHAMMAD</text>
     <text class="fut boot d2" x="76" y="295" font-size="80" letter-spacing="8" fill="url(#em)" filter="url(#gl)">SHAYAN UMAR</text>
   </g>
-  <rect class="boot d3" x="80" y="322" width="56" height="3" fill="{E1}" filter="url(#gl)"/>
-  <text class="mono boot d3" x="150" y="328" font-size="15" letter-spacing="3" fill="{TXT}">AI ENGINEER · OSINT ENGINEER · SENIOR FULL-STACK</text>
+  <rect class="boot d3" x="80" y="323" width="56" height="1.5" fill="{G}"/>
+  <text class="mono boot d3" x="150" y="328" font-size="14" letter-spacing="4" fill="{TXT}">AI ENGINEER · OSINT ENGINEER · SENIOR FULL-STACK</text>
   <g class="mono boot d4" font-size="12" letter-spacing="2">
     <text x="80" y="372" fill="{DIM}">&gt; ROLE ........ <tspan fill="{E1}">FOUNDER · XTARZVA &amp; XTARZLAB</tspan></text>
     <text x="80" y="396" fill="{DIM}">&gt; COORDS ...... <tspan fill="{E1}">33.6844°N 73.0479°E · ISLAMABAD</tspan></text>
@@ -294,11 +299,11 @@ write("ticker.svg", svg(W, H, f'''
 # ======================================================================
 def title(n, name, sub):
     return svg(1200, 110, f'''
-  <text class="fut" x="40" y="62" font-size="15" fill="{E1}" filter="url(#gl)">[{n:02d}]</text>
+  <text class="serif" x="40" y="64" font-size="26" font-style="italic" fill="{G}">{n:02d}</text>
   <text class="fut boot" x="100" y="64" font-size="30" letter-spacing="6" fill="url(#em)" filter="url(#gl)">{e(name)}<tspan class="blink" fill="{E1}">_</tspan></text>
   <text class="lbl dim boot d1" x="102" y="88">{e(sub)}</text>
   <line x1="40" y1="100" x2="1160" y2="100" stroke="{E2}" stroke-opacity=".2"/>
-  <rect x="40" y="99" width="160" height="2" fill="{E1}" filter="url(#gl)"><animate attributeName="x" values="40;1000;40" dur="9s" repeatCount="indefinite"/></rect>''')
+  <rect x="40" y="99.5" width="160" height="1.2" fill="{G}"><animate attributeName="x" values="40;1000;40" dur="9s" repeatCount="indefinite"/></rect>''')
 
 for i, (n, s) in enumerate([("IDENTITY", "WHO IS RUNNING THIS SYSTEM"), ("CAPABILITIES", "THREE CORE PROTOCOLS"),
                             ("DEPLOYMENTS", "SELECTED WORK · LIVE IN PRODUCTION"), ("TECH_ORBIT", "THE STACK, IN MOTION"),
@@ -362,7 +367,7 @@ for idx, (slug, cat, ttl, desc, metric, stack, live, shape) in enumerate(PROJECT
     s.append(f'<text class="fut boot" x="40" y="{ty}" font-size="{50 if flag else 28}" letter-spacing="3" fill="url(#em)" filter="url(#gl)">{e(ttl.upper())}</text>')
     for i, l in enumerate(textwrap.wrap(desc, 62 if flag else 46)):
         s.append(f'<text class="mono boot d1" x="40" y="{ty+42+i*21}" font-size="{14 if flag else 12}" fill="{TXT}" fill-opacity=".85">{e(l)}</text>')
-    s.append(f'<text class="mono" x="40" y="{H-112}" font-size="13" letter-spacing="2" fill="{E1}" filter="url(#gl)">▲ {e(metric)}</text>')
+    s.append(f'<text class="mono" x="40" y="{H-112}" font-size="13" letter-spacing="2" fill="{E1}">◆ {e(metric)}</text>')
     s.append(chips(40, H - 76, stack, W - 40))
     s.append(f'<line x1="24" y1="{H-52}" x2="{W-24}" y2="{H-52}" stroke="{E2}" stroke-opacity=".18"/>')
     if live:
@@ -425,8 +430,8 @@ s = []
 for i, (n, l, pct) in enumerate(FIGURES):
     cx = 150 + i * 300
     c = 2 * math.pi * 80
-    s.append(f'<circle cx="{cx}" cy="150" r="80" fill="none" stroke="{E3}" stroke-width="8" stroke-opacity=".5"/>')
-    s.append(f'<circle cx="{cx}" cy="150" r="80" fill="none" stroke="{E1}" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 {c:.0f}" transform="rotate(-90 {cx} 150)" filter="url(#gl)">'
+    s.append(f'<circle cx="{cx}" cy="150" r="80" fill="none" stroke="{E3}" stroke-width="5" stroke-opacity=".7"/>')
+    s.append(f'<circle cx="{cx}" cy="150" r="80" fill="none" stroke="{G}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 {c:.0f}" transform="rotate(-90 {cx} 150)" filter="url(#gl)">'
              f'<animate attributeName="stroke-dasharray" values="0 {c:.0f};{c*pct:.0f} {c:.0f}" dur="2.4s" begin="{.3+i*.25:.2f}s" fill="freeze"/></circle>')
     s.append(f'<circle cx="{cx}" cy="150" r="98" fill="none" stroke="{E1}" stroke-opacity=".3" stroke-dasharray="1 7"><animateTransform attributeName="transform" type="rotate" from="0 {cx} 150" to="{360 if i%2 else -360} {cx} 150" dur="25s" repeatCount="indefinite"/></circle>')
     s.append(f'<text class="fut" x="{cx}" y="165" text-anchor="middle" font-size="44" fill="url(#em)" filter="url(#gl)">{e(n)}</text>')
@@ -452,7 +457,7 @@ write("archive.svg", svg(W, H, "\n".join(s)))
 W, H = 1200, 30
 write("divider.svg", svg(W, H, f'''
   <line x1="0" y1="15" x2="{W}" y2="15" stroke="{E2}" stroke-opacity=".25" stroke-dasharray="2 6"/>
-  <rect y="13" width="90" height="4" fill="{E1}" filter="url(#gl)"><animate attributeName="x" values="-90;{W}" dur="3.5s" repeatCount="indefinite"/></rect>'''))
+  <rect y="14" width="120" height="2" fill="{G}"><animate attributeName="x" values="-90;{W}" dur="3.5s" repeatCount="indefinite"/></rect>'''))
 
 W, H = 1200, 500
 waves = "".join(f'<circle cx="600" cy="150" r="20" fill="none" stroke="{E1}" stroke-width="1.5"><animate attributeName="r" values="20;150" dur="4s" begin="{k*1.33:.2f}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="4s" begin="{k*1.33:.2f}s" repeatCount="indefinite"/></circle>' for k in range(3))
@@ -463,7 +468,7 @@ write("uplink.svg", svg(W, H, f'''
   {solid("octa", 600, 150, 34, 8, spin=(1, 2), width=1.6)}
   <text class="fut boot" x="600" y="262" text-anchor="middle" font-size="46" letter-spacing="10" fill="url(#em)" filter="url(#gl)">ESTABLISH UPLINK</text>
   <text class="mono boot d1" x="600" y="296" text-anchor="middle" font-size="14" letter-spacing="3" fill="{TXT}">AI AGENTS · OSINT &amp; DATA INTELLIGENCE · AI-NATIVE PRODUCTS</text>
-  <rect class="boot d2" x="430" y="318" width="340" height="44" fill="{E3}" fill-opacity=".4" stroke="{E1}" filter="url(#gl)"/>
+  <rect class="boot d2" x="430" y="318" width="340" height="44" fill="{E3}" fill-opacity=".3" stroke="{G}"/>
   <text class="lbl boot d2" x="600" y="345" text-anchor="middle" style="font-size:13px">[ FREE 20-MIN AI AUDIT ▸ ]</text>
   <text class="lbl dim boot d3" x="600" y="392" text-anchor="middle">MUHAMMADSHAYANUMAR.COM  ·  TRANSMISSION OPEN</text>
   {hud(14, 14, W-28, H-28)}'''))

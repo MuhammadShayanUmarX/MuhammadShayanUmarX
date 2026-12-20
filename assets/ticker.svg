@@ -1,25 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="56" viewBox="0 0 1200 56">
   <defs>
-    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafff6"/><stop offset=".45" stop-color="#00ff9f"/><stop offset="1" stop-color="#10b981"/></linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff9f" stop-opacity="0"/><stop offset=".9" stop-color="#00ff9f" stop-opacity=".12"/><stop offset="1" stop-color="#00ff9f" stop-opacity=".5"/></linearGradient>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00ff9f" opacity=".035"/></pattern>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#10b981" opacity=".18"/></pattern>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".5" stop-color="#d9bd84"/><stop offset="1" stop-color="#a8854a"/></linearGradient>
+    <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee0a5" stop-opacity="0"/><stop offset=".9" stop-color="#3ee0a5" stop-opacity=".05"/><stop offset="1" stop-color="#3ee0a5" stop-opacity=".22"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#3ee0a5" opacity=".018"/></pattern>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#14966b" opacity=".18"/></pattern>
     <style>
-  .fut{font-family:'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif;font-weight:700} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
-  .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#00ff9f}
-  .dim{fill:#5b8f7b}
+  .fut{font-family:'Orbitron','Rajdhani','Eurostile','Bank Gothic','Segoe UI',sans-serif;font-weight:600} .serif{font-family:'Cormorant Garamond','Playfair Display',Didot,Georgia,serif} .mono{font-family:'JetBrains Mono','Fira Code',Consolas,monospace}
+  .lbl{font-family:'JetBrains Mono','Fira Code',Consolas,monospace;font-size:11px;letter-spacing:3px;fill:#d9bd84}
+  .dim{fill:#7f938a}
   .blink{animation:bl 1.1s steps(1) infinite} @keyframes bl{50%{opacity:0}}
   .flick{animation:fl 7s infinite} @keyframes fl{0%,91%,100%{opacity:1}92%{opacity:.25}93%{opacity:1}95%{opacity:.5}96%{opacity:1}}
   .boot{animation:boot 1.1s ease-out both} @keyframes boot{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
   .d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}.d5{animation-delay:1.25s}
 </style>
   </defs>
-  <rect width="1200" height="56" fill="#020a07"/>
+  <rect width="1200" height="56" fill="#030907"/>
 
-  <rect y="6" width="1200" height="44" fill="#065f46" fill-opacity=".18"/>
-  <line x1="0" y1="6" x2="1200" y2="6" stroke="#00ff9f" stroke-opacity=".4"/><line x1="0" y1="50" x2="1200" y2="50" stroke="#00ff9f" stroke-opacity=".4"/>
-  <g filter="url(#gl)"><text class="mono" x="0" y="33" font-size="13" letter-spacing="2" fill="#00ff9f" textLength="2300" lengthAdjust="spacing">0x01 AGENTIC_AI  ▸  0x02 OSINT  ▸  0x03 COMPUTER_VISION  ▸  0x04 GRAPH_RAG  ▸  0x05 KNOWLEDGE_GRAPHS  ▸  0x06 ENTITY_RESOLUTION  ▸  0x07 MULTI_OBJECT_TRACKING  ▸  0x08 FULL_STACK  ▸  </text><text class="mono" x="2300" y="33" font-size="13" letter-spacing="2" fill="#00ff9f" textLength="2300" lengthAdjust="spacing">0x01 AGENTIC_AI  ▸  0x02 OSINT  ▸  0x03 COMPUTER_VISION  ▸  0x04 GRAPH_RAG  ▸  0x05 KNOWLEDGE_GRAPHS  ▸  0x06 ENTITY_RESOLUTION  ▸  0x07 MULTI_OBJECT_TRACKING  ▸  0x08 FULL_STACK  ▸  </text><animateTransform attributeName="transform" type="translate" from="0 0" to="-2300 0" dur="50s" repeatCount="indefinite"/></g>
+  <rect y="6" width="1200" height="44" fill="#0b3d2e" fill-opacity=".18"/>
+  <line x1="0" y1="6" x2="1200" y2="6" stroke="#3ee0a5" stroke-opacity=".4"/><line x1="0" y1="50" x2="1200" y2="50" stroke="#3ee0a5" stroke-opacity=".4"/>
+  <g filter="url(#gl)"><text class="mono" x="0" y="33" font-size="13" letter-spacing="2" fill="#3ee0a5" textLength="2300" lengthAdjust="spacing">0x01 AGENTIC_AI  ▸  0x02 OSINT  ▸  0x03 COMPUTER_VISION  ▸  0x04 GRAPH_RAG  ▸  0x05 KNOWLEDGE_GRAPHS  ▸  0x06 ENTITY_RESOLUTION  ▸  0x07 MULTI_OBJECT_TRACKING  ▸  0x08 FULL_STACK  ▸  </text><text class="mono" x="2300" y="33" font-size="13" letter-spacing="2" fill="#3ee0a5" textLength="2300" lengthAdjust="spacing">0x01 AGENTIC_AI  ▸  0x02 OSINT  ▸  0x03 COMPUTER_VISION  ▸  0x04 GRAPH_RAG  ▸  0x05 KNOWLEDGE_GRAPHS  ▸  0x06 ENTITY_RESOLUTION  ▸  0x07 MULTI_OBJECT_TRACKING  ▸  0x08 FULL_STACK  ▸  </text><animateTransform attributeName="transform" type="translate" from="0 0" to="-2300 0" dur="50s" repeatCount="indefinite"/></g>
   <rect width="1200" height="56" fill="url(#scan)" pointer-events="none"/>
 </svg>
