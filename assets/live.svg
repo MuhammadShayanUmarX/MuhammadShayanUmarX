@@ -12,7 +12,7 @@
 <path d="M1190 442 V460 H1172" fill="none" stroke="#d9bd84" stroke-width="1.4"/>
 <circle cx="34" cy="36" r="4" fill="#3ee0a5"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="34" cy="36" r="4" fill="none" stroke="#3ee0a5"><animate attributeName="r" values="4;14" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.6s" repeatCount="indefinite"/></circle>
 <text class="lbl" x="50" y="40">LIVE TELEMETRY  ·  AUTO-SYNCED DAILY</text>
-<text class="lbl dim" x="1170" y="40" text-anchor="end">LAST SYNC 22 DEC 2026 · 06:57 UTC</text>
+<text class="lbl dim" x="1170" y="40" text-anchor="end">LAST SYNC 23 DEC 2026 · 06:25 UTC</text>
 <line x1="26" y1="56" x2="1174" y2="56" stroke="#3ee0a5" stroke-opacity=".15"/>
 <text class="fut" x="60" y="132" font-size="46" fill="url(#em)">50<animate attributeName="opacity" values="0;1" dur="1s" begin="0.0s" fill="freeze"/></text>
 <text class="lbl dim" x="62" y="158" style="font-size:9.5px;letter-spacing:2px">PUBLIC REPOS</text>
